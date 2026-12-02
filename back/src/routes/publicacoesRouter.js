@@ -1,10 +1,20 @@
-import {listarPublicacoes, cadastrarPublicacoes, atualizarPublicacoes, deletarPublicacoes} from "../controllers/publicacoesControllers.js"
-import { upload } from "../config/multer.js";
 import { Router } from "express";
+import { upload } from "../config/multer.js";
+import { trocarCurtida } from "../controllers/curtidasControllers.js";
+import { autenticar, apenasFotografo } from "../middlewares/auth.js";
+import {
+    listarPublicacoes,
+    cadastrarPublicacoes,
+    atualizarPublicacoes,
+    deletarPublicacoes,
+} from "../controllers/publicacoesControllers.js";
 
-const app = Router()
+const router = Router();
 
-app.get("/", listarPublicacoes)
-app.post("/", cadastrarPublicacoes)
-app.put("/")
-app.delete("/")
+router.get("/", listarPublicacoes);
+router.post("/", autenticar, apenasFotografo, upload.single("foto"), cadastrarPublicacoes);
+router.put("/:id", autenticar, upload.single("foto"), atualizarPublicacoes);
+router.delete("/:id", autenticar, deletarPublicacoes);
+router.post("/:id/curtir", autenticar, trocarCurtida);
+
+export default router; 

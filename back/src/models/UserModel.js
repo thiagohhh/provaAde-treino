@@ -25,9 +25,10 @@ export const User = conn.define(
       allowNull: false,
       defaultValue: "comum",
     },
+    foto: {
+      type: DataTypes.STRING(500),
+      allowNull: false,
+    },
   },
   { tableName: "usuarios", underscored: true }
 );
-
-
-

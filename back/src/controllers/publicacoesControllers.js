@@ -1,6 +1,5 @@
 import { Publicacao } from "../models/PublicacaoModel.js";
 
-
 export const listarPublicacoes = async (req, res) => {
     try {
 
@@ -34,7 +33,7 @@ export const cadastrarPublicacoes = async (req, res) => {
             userId: req.user.id
         })
 
-        res.status(201).json({ message: "Publicação cadastrado com sucesso!" })
+       res.status(201).json({ message: "Publicação cadastrada com sucesso!" })
 
     } catch (error) {
         res.status(500).json({ error: "Erro interno do Servidor" })
